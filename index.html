@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>給眼睛做個SPA | 全球華人青年護眼行動</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: #f0f9ff;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .eye-gradient {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        .hidden-section {
+            display: none !important;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-soft {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        /* Sinqi Branding Colors */
+        .brand-green {
+            color: #007a3d;
+        }
+        .brand-text-font {
+            fill: #007a3d;
+            font-family: "PingFang SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+            font-weight: 900;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 p-4 flex justify-between items-center glass-morphism shadow-sm">
+        <div class="flex items-center">
+            <div class="flex items-center">
+                <svg width="160" height="50" viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="72" font-size="64" class="brand-text-font" letter-spacing="-3">兴齐眼药</text>
+                </svg>
+            </div>
+        </div>
+        <div class="hidden md:flex space-x-6 text-sm font-bold text-sky-700">
+            <a href="#test" class="hover:text-sky-500 transition">護眼測試</a>
+            <a href="#knowledge" class="hover:text-sky-500 transition">科普知識</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center items-center pt-20 px-4 text-center eye-gradient relative">
+        <div class="z-10 max-w-4xl fade-in">
+            <h2 class="text-sky-600 font-bold tracking-widest mb-4 opacity-80 uppercase text-sm md:text-base">Global Youth Eye Care Initiative</h2>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 mb-6 leading-tight">
+                給眼睛做個<span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-emerald-500">SPA</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+                角膜是眼睛的「第一道防線」。<br>
+                在數位生活的壓力下，讓我們重新找回雙眼的舒適與清澈。
+            </p>
+            <button onclick="scrollToTest()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-4 px-12 rounded-full text-xl shadow-xl transform transition hover:scale-105 active:scale-95 pulse-soft">
+                立即開始體驗
+            </button>
+        </div>
+        
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-sky-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-emerald-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+    </section>
+
+    <!-- Interactive Test Section -->
+    <section id="test" class="py-24 px-4 bg-white relative">
+        <div class="max-w-3xl mx-auto glass-morphism p-8 md:p-16 rounded-[2rem] shadow-2xl border-sky-50 relative z-10">
+            
+            <div id="quiz-container">
+                <div id="question-area">
+                    <div class="flex items-center justify-between mb-8">
+                        <span class="text-sky-500 font-bold tracking-widest text-xs border-b-2 border-sky-500 pb-1">INTERACTIVE TEST</span>
+                        <span id="progress-text" class="text-slate-400 text-xs font-medium">1 / 3</span>
+                    </div>
+                    
+                    <h3 id="question-text" class="text-2xl md:text-3xl font-bold text-slate-800 mb-10 leading-snug">
+                        您今天是否曾感到眼睛乾澀、流淚或疲倦？
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 gap-4">
+                        <button onclick="handleAnswer(true)" class="group flex items-center justify-between w-full p-6 bg-slate-50 hover:bg-sky-50 border-2 border-transparent hover:border-sky-200 rounded-2xl transition-all duration-300">
+                            <span class="text-lg font-semibold text-slate-700 group-hover:text-sky-700">是的，感覺挺明顯的</span>
+                            <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm group-hover:bg-sky-500 group-hover:text-white transition-colors">
+                                →
+                            </div>
+                        </button>
+                        
+                        <button onclick="handleAnswer(false)" class="group flex items-center justify-between w-full p-6 bg-slate-50 hover:bg-emerald-50 border-2 border-transparent hover:border-emerald-200 rounded-2xl transition-all duration-300">
+                            <span class="text-lg font-semibold text-slate-700 group-hover:text-emerald-700">還好，暫時沒有不適</span>
+                            <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                                →
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Result Area -->
+                <div id="result-area" class="hidden-section text-center fade-in">
+                    <div class="w-20 h-20 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold text-slate-900 mb-4">這是一次給心靈與雙眼的邀約</h3>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        測試顯示您的角膜可能正處於高壓狀態。<br>
+                        無論是因為佩戴隱形眼鏡、長時間盯螢幕，還是術後恢復，<br>
+                        您都需要一次專業的「眼部SPA」。
+                    </p>
+                    <button onclick="location.href='#knowledge'" class="bg-slate-900 text-white font-bold py-4 px-10 rounded-xl hover:bg-slate-800 transition">
+                        查看護眼指南
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Knowledge Section -->
+    <section id="knowledge" class="py-24 px-4 bg-slate-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">科學守護，從了解開始</h2>
+                <p class="text-slate-500">專業、溫柔、自覺的護眼行動</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-10 rounded-3xl shadow-sm border-t-8 border-sky-400">
+                    <h4 class="text-xl font-bold mb-4 text-sky-700">角膜重要性</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">角膜是眼睛的「視窗」，負責大部分的屈光。保持角膜健康是擁有清晰視野的基石。</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-sm border-t-8 border-emerald-400">
+                    <h4 class="text-xl font-bold mb-4 text-emerald-700">高風險族群</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">隱形眼鏡佩戴者、電子產品重度用戶、近視手術後人群，更需注意角膜修復與濕潤。</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-sm border-t-8 border-amber-400">
+                    <h4 class="text-xl font-bold mb-4 text-amber-700">護眼SPA概念</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">不只是治療，更是一種生活美學。每天給眼睛 10 分鐘的放鬆，遠離數位疲勞。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 text-center border-t bg-white">
+        <div class="flex justify-center opacity-60 scale-75">
+            <svg width="160" height="50" viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg">
+                <text x="0" y="72" font-size="64" class="brand-text-font" letter-spacing="-3">兴齐眼药</text>
+            </svg>
+        </div>
+    </footer>
+
+    <!-- Custom Alert Modal -->
+    <div id="custom-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 hidden-section p-4">
+        <div class="bg-white p-8 rounded-3xl shadow-2xl max-w-sm w-full text-center fade-in">
+            <div class="text-sky-500 mb-4 flex justify-center">
+                <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h4 id="modal-title" class="text-xl font-bold mb-2">溫馨提醒</h4>
+            <p id="modal-content" class="text-slate-600 mb-8">記得每20分鐘眺望遠方休息哦！</p>
+            <button onclick="closeModal()" class="w-full bg-sky-600 text-white py-4 rounded-xl font-bold shadow-lg shadow-sky-200">
+                我知道了
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            "您今天是否曾感到眼睛乾澀、流淚 hoặc 疲倦？",
+            "您是否有長時間（超過8小時）佩戴隱形眼鏡的習慣？",
+            "睡前在黑暗環境中滑手機，是否是您的常態？"
+        ];
+        let currentIdx = 0;
+
+        window.scrollToTest = function() {
+            const testSection = document.getElementById('test');
+            if (testSection) testSection.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.handleAnswer = function(answer) {
+            currentIdx++;
+            if (currentIdx < questions.length) {
+                const qArea = document.getElementById('question-area');
+                qArea.style.opacity = '0';
+                qArea.style.transform = 'translateX(-20px)';
+                setTimeout(() => {
+                    document.getElementById('question-text').innerText = questions[currentIdx];
+                    document.getElementById('progress-text').innerText = `${currentIdx + 1} / ${questions.length}`;
+                    qArea.style.opacity = '1';
+                    qArea.style.transform = 'translateX(0)';
+                }, 300);
+            } else {
+                showFinalResult();
+            }
+        };
+
+        window.showFinalResult = function() {
+            document.getElementById('question-area').classList.add('hidden-section');
+            document.getElementById('result-area').classList.remove('hidden-section');
+            setTimeout(() => {
+                showModal("護眼小知識", "科學證明，適度滴用不含防腐劑的人工淚液，能有效緩解因環境或隱形眼鏡引起的角膜乾澀。");
+            }, 800);
+        };
+
+        window.showModal = function(title, content) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-content').innerText = content;
+            document.getElementById('custom-modal').classList.remove('hidden-section');
+        };
+
+        window.closeModal = function() {
+            document.getElementById('custom-modal').classList.add('hidden-section');
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const qArea = document.getElementById('question-area');
+            if(qArea) qArea.style.transition = 'all 0.4s ease';
+        });
+    </script>
+</body>
+</html>
